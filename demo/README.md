@@ -20,6 +20,8 @@ tags:
   - retrieval
 models:
   - sentence-transformers/all-MiniLM-L6-v2
+datasets:
+  - gianlucamazza/emotional-memory-benchmarks
 suggested_hardware: cpu-basic
 short_description: Live demo of Affective Field Theory memory for LLM agents
 ---
@@ -31,11 +33,13 @@ library. The library implements **Affective Field Theory** (AFT), a 5-layer emot
 LLM memory. It gives LLM agents affect-aware episodic memory. Each episode is stored with valence,
 arousal, mood and appraisal. Recall is ranked by meaning plus that affective context.
 
+**Status:** beta (research library), as on PyPI and GitHub.
+
 ## Who it is for
 
 Researchers and engineers who need mood-congruent recall in multi-session agents (journaling,
-long-horizon conversational memory). It is not a drop-in replacement for general-purpose RAG:
-read **Scope and limits** below before using it.
+long-horizon conversational memory). It does not replace general-purpose RAG: read **Scope and
+limits** below before using it.
 
 ## What it shows
 
@@ -45,8 +49,8 @@ read **Scope and limits** below before using it.
   dominant mood update with each exchange.
 - **Semantic + affect-aware retrieval**: type "recall X" to retrieve memories
   ranked by semantic similarity and the current emotional state.
-- **Retrieval mode toggle**: the default is mood-state recall (the mechanism
-  demo). Query-gated recall appraises the recall query and uses cosine-only
+- **Retrieval mode toggle**: the starting mode is mood-state recall (the
+  mechanism demo). Query-gated recall appraises the recall query and uses cosine-only
   ranking when that query is affectively neutral. A bare `recall` command
   always uses mood-state recall. Normal recall updates memory (retrieval
   count, reconsolidation, link strengthening) as part of the mechanism; each
